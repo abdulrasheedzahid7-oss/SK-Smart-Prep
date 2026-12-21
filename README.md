@@ -19,11 +19,11 @@ https://abdulrasheedzahid7-oss.github.io/SK-Smart-Prep/
 
 ## Features in this MVP
 - 13 board selectors and four class levels.
-- Subject and chapter selectors.
+- Subject and chapter selectors.\n- Offline bilingual foundation notes for five Mathematics topics (English + Urdu).\n- Subject guard so the Mathematics-only starter quiz is not presented as a quiz for other subjects.
 - AI solve/research interface with Urdu/English answer preference.
 - Official board links and live search links for past papers / pairing schemes.
 - Local syllabus progress tracker.
-- Timed sample MCQ test and weak-topic revision list.
+- Timed five-question Mathematics starter MCQ test and weak-topic revision list (including timeout handling).
 - Exam-date-based daily study planner.
 - Responsive green/white UI.
 
@@ -40,7 +40,7 @@ Open AI Settings and enter a personal Gemini or OpenRouter key. It is stored in 
 For Gemini, the default model is `gemini-2.5-flash` and the app requests Google Search grounding. For OpenRouter, the default is `openrouter/auto:online`; some models may not support online search and may incur additional provider costs.
 
 ## Content accuracy
-The chapter catalogue and MCQs currently contain starter/demo material, not a verified complete syllabus for all boards and classes. The live search links help locate source material, but do not automatically verify paper history or pairing marks. Never treat AI-generated guesses as official past-paper years, repeated-question statistics, or marks distribution. Those require a checked source catalogue and human verification.
+The five Mathematics notes and MCQs are original foundation material, not a verified complete syllabus for all boards and classes. The other subjects currently have selectors and AI-assisted explanations, but do not yet have a complete offline chapter-note and question bank. The live search links help locate source material, but do not automatically verify paper history or pairing marks. Never treat AI-generated guesses as official past-paper years, repeated-question statistics, or marks distribution. Those require a checked source catalogue and human verification. The current generic chapter labels are not a substitute for the exact textbook contents or chapter order of each board, class and academic year.
 
 ## GitHub Pages
 The workflow builds the static site and deploys the `out/` directory. In repository Settings → Pages, set **Build and deployment → Source → GitHub Actions**. No secrets are needed for the static site.
