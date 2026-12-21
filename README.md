@@ -3,22 +3,29 @@
 **100% Syllabus Coverage + Board Pattern Tayari**  
 **Free Hai, Upload Ki Zaroorat Nahi**
 
-A mobile-first, bilingual learning platform starter for Pakistan board students. No student account or mandatory upload.
+A free, no-login, mobile-first learning website for Pakistan board students.
 
-## Current starter features
-- Board, class and subject selection for 13 listed boards and four class levels.
-- Green/white responsive dashboard.
-- Local-device syllabus completion tracker.
-- Sample MCQ test and weak-question revision list.
-- Gemini and OpenRouter provider selection with per-session personal API key.
-- Server-side AI proxy route; keys are not committed or stored in the database.
-- Urdu/English answer preference.
+## Hosting
+This project is configured for **GitHub Pages** using Next.js static export. The site is published at:
+https://abdulrasheedzahid7-oss.github.io/SK-Smart-Prep/
 
-## Important content status
-This repository is an MVP foundation, **not yet a complete verified board-content library**. The included chapter names and quiz are demonstration data. Past-paper years, repeated-question claims, pairing schemes and marks distribution must be sourced from official/authorized material and verified before being shown as facts. Do not advertise unverified coverage.
+## Architecture
+- Next.js static export + Tailwind CSS.
+- No Supabase, Firebase, student account, server database or mandatory uploads.
+- Browser localStorage stores progress, weak topics, exam date and study preferences.
+- sessionStorage stores a student's personal AI key for the current browser session only.
+- Static question-bank data is bundled with the website.
+- Gemini Google Search grounding or OpenRouter online model can research and explain when a personal key is configured.
 
-## Stack
-Next.js 15, React 19, TypeScript, Tailwind CSS 3.
+## Features in this MVP
+- 13 board selectors and four class levels.
+- Subject and chapter selectors.
+- AI solve/research interface with Urdu/English answer preference.
+- Official board links and live search links for past papers / pairing schemes.
+- Local syllabus progress tracker.
+- Timed sample MCQ test and weak-topic revision list.
+- Exam-date-based daily study planner.
+- Responsive green/white UI.
 
 ## Run locally
 ```bash
@@ -27,24 +34,19 @@ npm run dev
 ```
 Open http://localhost:3000.
 
-## AI setup
-Open **AI Settings** in the app and provide your own Gemini or OpenRouter key. Keys are held in browser session storage for the current tab session and sent to the server route only when solving a question. For production, add rate limiting, abuse protection and stricter provider/model allowlists. Never commit real keys.
+## AI keys
+Open AI Settings and enter a personal Gemini or OpenRouter key. It is stored in sessionStorage for the current tab session and sent directly from the browser to the provider. SK Smart Prep does not receive or store the key. Use only a device you trust. Provider quotas and charges may apply. Never commit a real key.
 
-## Deploy
-Import this GitHub repository into Vercel. No environment variables are required for the personal-key MVP. Add optional server-side defaults only through Vercel project environment variables.
+For Gemini, the default model is `gemini-2.5-flash` and the app requests Google Search grounding. For OpenRouter, the default is `openrouter/auto:online`; some models may not support online search and may incur additional provider costs.
 
-## Planned production milestones
-1. Verified board/class/subject/chapter catalogue.
-2. Official source discovery and web-search adapter with citations.
-3. Supabase schema, content management and source provenance.
-4. Board-specific past papers and pairing-scheme records.
-5. Timed exam engine and chapter-wise question bank.
-6. Daily study planner and revision scheduling.
-7. Admin authentication and moderation.
-8. Automated build, accessibility, security and mobile QA.
+## Content accuracy
+The chapter catalogue and MCQs currently contain starter/demo material, not a verified complete syllabus for all boards and classes. The live search links help locate source material, but do not automatically verify paper history or pairing marks. Never treat AI-generated guesses as official past-paper years, repeated-question statistics, or marks distribution. Those require a checked source catalogue and human verification.
+
+## GitHub Pages
+The workflow builds the static site and deploys the `out/` directory. In repository Settings → Pages, set **Build and deployment → Source → GitHub Actions**. No secrets are needed for the static site.
 
 ## Privacy
-Students do not need accounts. Progress is stored locally in their browser. Clearing browser data removes local progress. No student uploads are required.
+No login and no uploads. Study progress is local to the browser/device. Clearing browser storage removes it. AI prompts and keys go directly to the selected AI provider when you use the AI feature; review that provider's privacy and billing terms.
 
 ## Disclaimer
-Educational assistance can contain mistakes. Students should verify important information against their current official board syllabus and teacher guidance. No marks or exam-result guarantee is made.
+Educational explanations may contain errors. Verify exam-critical content against current official board materials. No marks guarantee is made.
